@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E0F2FE">
+<meta name="description" content="Создание современных сайтов под заказ. Сайт Студия.">
+<title>Сайт Студия — создание сайтов</title>
+<style>
+:root {
+  --bg:#E0F2FE;
+  --soft:#F0F9FF;
+  --navy:#172554;
+  --blue:#3B82F6;
+  --white:#fff;
+  --muted:#52627d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--navy);
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(224,242,254,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #c9e5fa;
+}
+nav{
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{font-size:22px;font-weight:850}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650}
+.nav-links a:hover{color:var(--blue)}
+.menu-btn{display:none}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 23px;
+  border-radius:13px;
+  background:var(--blue);
+  color:white;
+  font-weight:750;
+  transition:.2s;
+}
+.btn:hover{background:#2563EB;transform:translateY(-2px)}
+.btn.light{background:white;color:var(--navy);border:1px solid #c9e5fa}
+.hero{padding:100px 0 90px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+}
+.eyebrow{
+  color:#2563EB;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.05;
+  letter-spacing:-3px;
+  margin:18px 0;
+}
+h1 span{color:var(--blue)}
+.hero p{font-size:18px;color:#405477;max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-art{
+  min-height:370px;
+  border-radius:30px;
+  background:linear-gradient(140deg,#fff,#b9e1ff);
+  padding:35px;
+  box-shadow:0 18px 50px #17255412;
+}
+.mockup{
+  height:300px;
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 15px 40px #17255418;
+}
+.dots{display:flex;gap:6px;margin-bottom:25px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#93c5fd}
+.line{height:10px;background:#dbeafe;border-radius:10px;margin:12px 0}
+.line.short{width:45%;background:#93c5fd}
+.banner{
+  height:110px;
+  border-radius:14px;
+  background:linear-gradient(120deg,#172554,#3B82F6);
+  margin:22px 0;
+}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.blocks i{height:60px;background:#eff6ff;border-radius:12px}
+section{padding:80px 0}
+.section-head{max-width:650px;margin-bottom:35px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-1.5px;margin:12px 0}
+.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  padding:25px;
+  background:white;
+  border-radius:22px;
+  box-shadow:0 8px 26px #17255408;
+}
+.symbol{
+  width:45px;height:45px;
+  display:grid;place-items:center;
+  background:#eff6ff;color:#2563EB;
+  border-radius:14px;font-size:22px;
+  margin-bottom:18px;
+}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.portfolio{background:var(--soft)}
+.project{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+  background:white;
+  padding:28px;
+  border-radius:27px;
+  box-shadow:0 15px 40px #1725540d;
+}
+.preview{
+  min-height:290px;
+  border-radius:20px;
+  background:#241a17;
+  color:white;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.preview small{color:#d6c1a8;letter-spacing:2px}
+.preview strong{
+  font-family:Georgia,serif;
+  font-size:55px;
+  line-height:1;
+}
+.preview strong span{color:#c99d70}
+.tag{
+  display:inline-block;
+  background:#eff6ff;
+  color:#2563EB;
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+}
+.project-info p,.project-info li{color:var(--muted)}
+.project-info h3{font-size:30px;margin:13px 0}
+.project-info ul{padding-left:20px;margin-bottom:25px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{
+  padding:23px;
+  background:white;
+  border:1px solid #c9e5fa;
+  border-radius:20px;
+}
+.price-card h3{font-size:17px;margin:0 0 8px}
+.price{
+  color:#2563EB;
+  font-size:29px;
+  font-weight:850;
+}
+.price-card p{color:var(--muted);font-size:13px}
+.extras{
+  margin-top:22px;
+  padding:25px;
+  background:#cde9fc;
+  border-radius:20px;
+}
+.extra-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  font-size:14px;
+}
+.note{font-size:13px;color:var(--muted);margin-top:17px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{
+  padding:22px;
+  background:#ffffff88;
+  border-top:2px solid #93c5fd;
+  border-radius:0 0 17px 17px;
+}
+.step b{color:#2563EB;font-size:13px}
+.step h3{font-size:17px;margin:10px 0}
+.step p{font-size:14px;color:var(--muted)}
+.cta{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:65px 25px;
+  border-radius:28px;
+}
+.cta p{color:#cbd5e1;max-width:570px;margin:12px auto 25px}
+.cta .btn{background:#60a5fa;color:#10214b}
+footer{padding:30px 0;color:#64748b;font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer strong{color:var(--navy)}
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .prices{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .hero{padding:65px 0}
+  .hero-grid,.project{grid-template-columns:1fr}
+  .hero-art{min-height:320px;padding:20px}
+  .mockup{height:280px}
+  section{padding:60px 0}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;left:15px;right:15px;
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{
+    display:block;
+    border:0;background:white;
+    padding:11px 15px;
+    border-radius:12px;
+    color:var(--navy);
+    font-weight:700;
+  }
+  .cards,.prices{grid-template-columns:1fr}
+  .preview{min-height:240px}
+}
+@media(max-width:390px){
+  .steps,.extra-grid{grid-template-columns:1fr}
+  .actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">Сайт <span>Студия</span></a>
+      <button class="menu-btn" id="menuBtn">Меню ☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#prices">Цены</a>
+        <a href="#process">Этапы работы</a>
+        <a class="btn" href="https://t.me/SiteStudioRequestsBot" target="_blank" rel="noopener">Оставить заявку</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Создание современных сайтов под заказ</div>
+      <h1>Создаём сайты,<br>которые <span>выделяются.</span></h1>
+      <p>Разрабатываем современные сайты для малого бизнеса, магазинов и частных специалистов. Продуманный дизайн, удобная структура и адаптация под телефон и компьютер.</p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/SiteStudioRequestsBot" target="_blank" rel="noopener">Заказать сайт</a>
+        <a class="btn light" href="#portfolio">Посмотреть пример</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="mockup">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="line short"></div>
+        <div class="line" style="width:80%"></div>
+        <div class="banner"></div>
+        <div class="blocks"><i></i><i></i><i></i></div>
+        <div class="line" style="width:65%;margin-top:20px"></div>
+        <div class="line" style="width:40%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Наши услуги</div>
+      <h2>Сайт под вашу задачу</h2>
+      <p>Подбираем формат сайта под ваши цели, аудиторию и особенности проекта.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">✦</div>
+        <h3>Сайты-визитки</h3>
+        <p>Расскажут о вас, вашей компании и услугах.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">▤</div>
+        <h3>Лендинги</h3>
+        <p>Одностраничные сайты для представления предложения и получения заявок.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">⌂</div>
+        <h3>Сайты для кафе и магазинов</h3>
+        <p>Меню, ассортимент, описание и контакты вашего бизнеса.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">◎</div>
+        <h3>Портфолио</h3>
+        <p>Персональные сайты для демонстрации ваших работ и проектов.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Наши проекты</div>
+      <h2>Портфолио</h2>
+      <p>Посмотрите пример сайта, созданного для демонстрации наших возможностей.</p>
+    </div>
+    <div class="project">
+      <div class="preview">
+        <small>NOIR COFFEE</small>
+        <strong>Coffee<br><span>is a ritual.</span></strong>
+        <small>ВКУС. АТМОСФЕРА. МОМЕНТ.</small>
+      </div>
+      <div class="project-info">
+        <span class="tag">Демонстрационный проект</span>
+        <h3>NOIR COFFEE</h3>
+        <p>Пример сайта кофейни в тёплой кофейной палитре с лаконичным оформлением и удобной навигацией.</p>
+        <ul>
+          <li>Современный дизайн</li>
+          <li>Адаптация для телефонов и компьютеров</li>
+          <li>Разделы меню, о кофейне и контактов</li>
+        </ul>
+        <p><strong>Это один из примеров того, какие сайты мы можем создавать.</strong></p>
+        <a class="btn" href="https://noir-coffee.kavonstudio.workers.dev" target="_blank" rel="noopener">Открыть проект</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Стоимость услуг</div>
+      <h2>Понятные стартовые цены</h2>
+      <p>Итоговая стоимость зависит от структуры, объёма и сложности проекта.</p>
+    </div>
+    <div class="prices">
+      <article class="price-card"><h3>Сайт-визитка</h3><div class="price">1 000 ₽</div><p>Основная информация о вас или компании.</p></article>
+      <article class="price-card"><h3>Лендинг</h3><div class="price">1 500 ₽</div><p>Одностраничный сайт под конкретное предложение.</p></article>
+      <article class="price-card"><h3>Сайт для кафе / ресторана</h3><div class="price">2 000 ₽</div><p>Меню, описание и контакты.</p></article>
+      <article class="price-card"><h3>Многостраничный сайт</h3><div class="price">3 000 ₽</div><p>Несколько разделов с общей структурой.</p></article>
+      <article class="price-card"><h3>Сайт-каталог</h3><div class="price">3 500 ₽</div><p>Представление товаров или услуг.</p></article>
+      <article class="price-card"><h3>Интернет-магазин</h3><div class="price">от 5 000 ₽</div><p>Стоимость зависит от функций и объёма.</p></article>
+      <article class="price-card"><h3>Индивидуальный проект</h3><div class="price">от 2 000 ₽</div><p>Решение под особые задачи.</p></article>
+    </div>
+    <div class="extras">
+      <h3>Дополнительные услуги</h3>
+      <div class="extra-grid">
+        <div>Дополнительная страница — <b>300 ₽</b></div>
+        <div>Анимации — <b>от 300 ₽</b></div>
+        <div>Форма заявки — <b>300 ₽</b></div>
+        <div>Изменение дизайна — <b>от 500 ₽</b></div>
+      </div>
+    </div>
+    <p class="note">Указаны стартовые цены. Точная стоимость определяется после обсуждения задачи и необходимого функционала.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Как мы работаем</div>
+      <h2>От идеи до результата</h2>
+      <p>Четыре понятных этапа создания вашего сайта.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><b>01 / ЗАЯВКА</b><h3>Расскажите об идее</h3><p>Выберите тип сайта и опишите свою задачу.</p></article>
+      <article class="step"><b>02 / ОБСУЖДЕНИЕ</b><h3>Уточняем детали</h3><p>Обсуждаем стиль, структуру и функции.</p></article>
+      <article class="step"><b>03 / СОЗДАНИЕ</b><h3>Разрабатываем сайт</h3><p>Готовим дизайн и проверяем отображение.</p></article>
+      <article class="step"><b>04 / РЕЗУЛЬТАТ</b><h3>Передаём проект</h3><p>Показываем готовый сайт и помогаем с запуском.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Есть идея для сайта?</h2>
+      <p>Оставьте заявку в Telegram. Расскажите о проекте, приложите примеры и укажите пожелания к дизайну.</p>
+      <a class="btn" href="https://t.me/SiteStudioRequestsBot" target="_blank" rel="noopener">Оставить заявку в Telegram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <strong>Сайт Студия</strong>
+    <span>Создание современных сайтов под заказ</span>
+    <span>© <span id="year"></span> Сайт Студия</span>
+  </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+  menuBtn.textContent=navLinks.classList.contains('open')?'Закрыть ✕':'Меню ☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+    menuBtn.textContent='Меню ☰';
+  });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
